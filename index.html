@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#F9F9F9;color:#034D32">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>inf0 — Wikipedia, reskinned</title>
+
+<!-- SEO -->
+<meta name="description" content="inf0 — Wikipedia with a different feel. Read the full encyclopedia in a quiet, modern reading layout.">
+<meta name="theme-color" content="#F9F9F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1612" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://inf0.app/">
+
+<!-- Open Graph -->
+<meta property="og:title" content="inf0 — Wikipedia with a different feel">
+<meta property="og:description" content="Read the full encyclopedia in a quiet, modern reading layout.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="0fam">
+<meta property="og:url" content="https://inf0.app/">
+<meta property="og:image" content="https://inf0.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="inf0 — Wikipedia with a different feel.">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="inf0 — Wikipedia with a different feel">
+<meta name="twitter:description" content="Read the full encyclopedia in a quiet, modern reading layout.">
+<meta name="twitter:image" content="https://inf0.app/og.png">
+<meta name="twitter:image:alt" content="inf0 — Wikipedia with a different feel.">
+
+<!-- Favicons. The inline SVG works without any hosted file; the .png and
+     apple-touch-icon paths assume you'll drop the matching files at the
+     domain root when you deploy. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23034D32%22%2F%3E%3Cellipse%20cx%3D%2216%22%20cy%3D%2216%22%20rx%3D%227%22%20ry%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%2300BD78%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%221.6%22%20fill%3D%22%2300BD78%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #F9F9F9;
+    --ink: #034D32;
+    --ink-soft: #0b5a3c;
+    --accent: #028454;
+    --accent-bg: #E4F3EE;
+    --border: #C0DDD4;
+    --mint: #00BD78;
+    --muted: #5a7868;
+    --surface: #FFFFFF;
+    --shadow: 0 1px 2px rgba(3,77,50,0.04), 0 4px 16px rgba(3,77,50,0.06);
+  }
+
+  /* Dark palette — system preference path */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a1612;
+      --ink: #E4F3EE;
+      --ink-soft: #C0DDD4;
+      --accent: #00BD78;
+      --accent-bg: #0f2a1f;
+      --border: #1f3d2d;
+      --mint: #00BD78;
+      --muted: #7a9a8a;
+      --surface: #101e18;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.25);
+    }
+    :root:not([data-theme="light"]) html,
+    :root:not([data-theme="light"]) body {
+      background: #0a1612 !important;
+      color: #E4F3EE !important;
+    }
+  }
+
+  /* Manual dark override */
+  :root[data-theme="dark"] {
+    --bg: #0a1612;
+    --ink: #E4F3EE;
+    --ink-soft: #C0DDD4;
+    --accent: #00BD78;
+    --accent-bg: #0f2a1f;
+    --border: #1f3d2d;
+    --mint: #00BD78;
+    --muted: #7a9a8a;
+    --surface: #101e18;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+  ::-moz-selection { background: var(--accent); color: var(--bg); }
+
+  *:focus { outline: none; }
+  *:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  html, body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background 180ms ease, color 180ms ease;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px calc(20px + env(safe-area-inset-bottom)) 24px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  .brand .z { color: var(--accent); }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .version {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  .theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 120ms, color 120ms, border-color 120ms;
+  }
+  .theme-toggle:hover {
+    background: var(--accent-bg);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .theme-toggle:focus-visible { border-radius: 50%; outline-offset: 2px; }
+  .theme-toggle .theme-icon { display: none; }
+  /* Show the icon for the theme the button will switch TO. In light mode show
+     moon (click → dark). In dark mode show sun (click → light). c0nvert.app
+     pattern — clearer than showing the current state. */
+  :root[data-theme="light"] .theme-toggle .theme-icon-dark { display: block; }
+  :root[data-theme="dark"] .theme-toggle .theme-icon-light { display: block; }
+
+  /* ---------- main ---------- */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* Home view fills main and centers its stack vertically. The bottom padding
+     is intentionally larger than the top — true mathematical center reads as
+     bottom-heavy, so we lift the content. v04 bumped from 8vh → 14vh on Ron's
+     read; the previous lift was technically correct but too subtle to feel
+     like "centered up the page" rather than "centered." Article view, by
+     contrast, anchors to the top and scrolls naturally. */
+  #homeView.active {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 0 calc(24px + 14vh) 0;
+  }
+
+  #articleView.active {
+    display: block;
+    padding: 28px 0 40px 0;
+  }
+
+  /* ---------- home / search ---------- */
+  .home-intro {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .home-intro .tagline {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+    /* the trailing letter on a tracked line creates a phantom right-shift —
+       half the letter-spacing as left padding optically re-centers it */
+    padding-left: 0.28em;
+  }
+
+  .search-wrap {
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .search {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 44px 14px 44px;
+    transition: border-color 120ms, box-shadow 120ms, background 180ms;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .search:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-bg);
+  }
+  .search::placeholder { color: var(--muted); }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .search-clear.visible { display: inline-flex; }
+  .search-clear:hover { background: var(--accent-bg); color: var(--accent); }
+
+  /* suggestions dropdown */
+  .suggest {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    z-index: 10;
+    max-height: 400px;
+    overflow-y: auto;
+    display: none;
+  }
+  .suggest.open { display: block; }
+  .suggest-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 12px 16px;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.3;
+    border-bottom: 1px solid var(--border);
+    transition: background 80ms;
+  }
+  .suggest-item:last-child { border-bottom: none; }
+  .suggest-item:hover,
+  .suggest-item.active {
+    background: var(--accent-bg);
+  }
+  .suggest-title {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .suggest-desc {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .suggest-empty {
+    padding: 14px 16px;
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  /* random + hint row */
+  .home-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .random-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 18px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 120ms, border-color 120ms, color 120ms, transform 80ms;
+  }
+  .random-btn:hover {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .random-btn:active { transform: scale(0.97); }
+  .random-btn .dice {
+    font-family: 'Space Mono', monospace;
+    font-size: 15px;
+  }
+
+  .kbd-hint {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .kbd-hint kbd {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    background: var(--accent-bg);
+    color: var(--ink);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  /* ---------- article toolbar (sticky) ----------
+     Sits above the article content, pinned to the top of the viewport while
+     reading. Holds back button + a compact search field with the same
+     autocomplete behavior as the home search. So you can think "ah, I should
+     look up X" mid-article and just type — without losing your place. */
+  .article-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    margin-bottom: 12px;
+    background: var(--bg);
+    /* Bleed slightly past the body padding so the bottom border feels edge-to-edge */
+    margin-left: -8px;
+    margin-right: -8px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 180ms, box-shadow 180ms, background 180ms;
+  }
+  .article-toolbar.scrolled {
+    border-bottom-color: var(--border);
+  }
+
+  .article-toolbar .back-btn {
+    margin: 0;
+    padding: 6px 4px;
+    flex-shrink: 0;
+  }
+
+  .article-toolbar .search-wrap {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .article-toolbar .search {
+    padding: 9px 36px 9px 36px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+  .article-toolbar .search-icon {
+    width: 15px;
+    height: 15px;
+    left: 12px;
+  }
+  .article-toolbar .search-clear {
+    width: 22px;
+    height: 22px;
+    right: 8px;
+  }
+
+  /* ---------- article view ---------- */
+  .back-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 24px;
+    transition: color 120ms;
+  }
+  .back-btn:hover { color: var(--accent); }
+
+  .article {
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .article-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.015em;
+  }
+  .article-desc {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  /* ============ article body — Wikipedia restyle ============
+     Faithful approach: keep all content (infoboxes, refs, navboxes, hatnotes)
+     but restyle in our visual language. The only things we remove are MediaWiki
+     editing chrome (.mw-editsection) and embedded scripts/styles. Everything
+     else gets a coat of margo paint. */
+
+  .article-body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink);
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  .article-body::after { content: ""; display: table; clear: both; }
+
+  .article-body p { margin-bottom: 1em; }
+  .article-body p:last-child { margin-bottom: 0; }
+
+  .article-body h2 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 500;
+    font-size: 24px;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .article-body h3 {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 500;
+    font-size: 20px;
+    margin-top: 1.3em;
+    margin-bottom: 0.4em;
+    line-height: 1.3;
+  }
+  .article-body h4, .article-body h5, .article-body h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+  }
+
+  .article-body a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: border-color 120ms;
+  }
+  .article-body a:hover { border-bottom-color: var(--accent); }
+
+  /* Strip mediawiki editing chrome */
+  .article-body .mw-editsection,
+  .article-body .mw-editsection-bracket,
+  .article-body .noprint { display: none !important; }
+
+  /* Hatnotes — italic disambiguation/redirect notes near the top */
+  .article-body .hatnote {
+    font-style: italic;
+    color: var(--muted);
+    padding: 6px 14px;
+    border-left: 2px solid var(--border);
+    margin: 0 0 1em 0;
+    font-size: 15px;
+  }
+
+  /* Infobox — biographical / fact card. Float right on desktop. */
+  .article-body .infobox {
+    background: var(--accent-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 0 0 1.5em 1.5em;
+    float: right;
+    max-width: 280px;
+    width: 280px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .article-body .infobox th,
+  .article-body .infobox td {
+    text-align: left;
+    vertical-align: top;
+    padding: 6px 4px;
+  }
+  .article-body .infobox tr > th:first-child,
+  .article-body .infobox tr > td:first-child {
+    padding-left: 0;
+  }
+  .article-body .infobox tr > th:last-child,
+  .article-body .infobox tr > td:last-child {
+    padding-right: 0;
+  }
+  .article-body .infobox th {
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .article-body .infobox-above,
+  .article-body .infobox-title,
+  .article-body .infobox > caption,
+  .article-body .infobox th[colspan] {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    font-weight: 500;
+    text-align: center;
+    padding: 4px 0 8px 0;
+    color: var(--ink);
+  }
+  .article-body .infobox-image,
+  .article-body .infobox td[colspan] {
+    text-align: center;
+    padding: 6px 0;
+  }
+  .article-body .infobox img,
+  .article-body .infobox .img-placeholder {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  /* Thumbnails — figures with captions */
+  .article-body figure,
+  .article-body .thumb {
+    margin: 1em 0;
+    background: var(--accent-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px;
+    max-width: 100%;
+  }
+  .article-body figure[typeof~="mw:File/Thumb"],
+  .article-body figure.mw-default-size {
+    display: block;
+  }
+  .article-body .thumb.tright,
+  .article-body figure.tright {
+    float: right;
+    margin-left: 1em;
+    max-width: 280px;
+  }
+  .article-body .thumb.tleft,
+  .article-body figure.tleft {
+    float: left;
+    margin-right: 1em;
+    max-width: 280px;
+  }
+  .article-body .thumbinner {
+    background: transparent;
+    text-align: center;
+  }
+  .article-body figure img,
+  .article-body .thumbinner img,
+  .article-body figure .img-placeholder,
+  .article-body .thumbinner .img-placeholder {
+    border-radius: 4px;
+    max-width: 100%;
+    height: auto;
+  }
+  .article-body figcaption,
+  .article-body .thumbcaption {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: left;
+    padding: 6px 4px 2px;
+    line-height: 1.45;
+  }
+  .article-body figcaption a,
+  .article-body .thumbcaption a {
+    border-bottom: none;
+    color: var(--ink-soft);
+  }
+
+  /* Reference superscripts [1], [2] */
+  .article-body sup.reference,
+  .article-body sup.cite_ref {
+    font-size: 0.7em;
+    vertical-align: super;
+    line-height: 0;
+  }
+  .article-body sup.reference a,
+  .article-body sup.cite_ref a {
+    border-bottom: none;
+    color: var(--muted);
+  }
+  .article-body sup.reference a:hover,
+  .article-body sup.cite_ref a:hover {
+    color: var(--accent);
+  }
+
+  /* References list — Wikipedia uses two shapes:
+       (a) <ol class="references">…</ol>           — the ol IS the panel
+       (b) <div class="reflist"><ol>…</ol></div>   — wrapper with inner ol
+     Both need generous padding plus room for double-digit numbers (10., 20.). */
+  .article-body .reflist,
+  .article-body ol.references,
+  .article-body div.references {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+    background: var(--accent-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 1em 0;
+  }
+  /* (a): ol IS the panel — pad the box AND leave room for list numbers */
+  .article-body ol.references {
+    padding: 18px 24px 18px 48px;
+    list-style-position: outside;
+  }
+  /* (b): wrapper — pad the box; inner ol uses normal list indent */
+  .article-body .reflist,
+  .article-body div.references {
+    padding: 18px 24px;
+  }
+  .article-body .reflist ol,
+  .article-body div.references ol {
+    padding-left: 24px;
+    margin: 0;
+    list-style-position: outside;
+  }
+  .article-body .reflist a,
+  .article-body ol.references a,
+  .article-body div.references a {
+    color: var(--ink-soft);
+    word-break: break-word;
+  }
+  .article-body .reflist li,
+  .article-body ol.references > li,
+  .article-body div.references > li {
+    margin-bottom: 8px;
+    padding-left: 4px;
+  }
+  .article-body .reflist li:last-child,
+  .article-body ol.references > li:last-child,
+  .article-body div.references > li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Brief highlight when jumping to a citation */
+  .article-body .cite-flash {
+    background: var(--accent);
+    color: var(--bg);
+    transition: background 1.2s ease, color 1.2s ease;
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  /* Tables */
+  .article-body table.wikitable {
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    margin: 1em 0;
+    max-width: 100%;
+    line-height: 1.5;
+  }
+  .article-body table.wikitable th,
+  .article-body table.wikitable td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .article-body table.wikitable th {
+    background: var(--accent-bg);
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .article-body table.wikitable caption {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px;
+    text-align: left;
+  }
+
+  /* Navboxes — those big footer link-tables */
+  .article-body .navbox,
+  .article-body .vertical-navbox {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 1.5em 0;
+    padding: 8px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .article-body .navbox table,
+  .article-body .navbox-inner { border-collapse: collapse; width: 100%; }
+  .article-body .navbox th,
+  .article-body .navbox-title,
+  .article-body .navbox-group {
+    background: var(--accent-bg);
+    font-weight: 600;
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .article-body .navbox-title {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 14px;
+    text-align: center;
+    padding: 8px;
+  }
+  .article-body .navbox td { padding: 4px 8px; vertical-align: top; }
+  .article-body .navbox a { color: var(--ink-soft); }
+
+  /* Article message boxes (citation needed, NPOV warnings, etc.) */
+  .article-body .ambox,
+  .article-body .mbox-small,
+  .article-body .messagebox {
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    background: var(--accent-bg);
+    padding: 10px 14px;
+    margin: 1em 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    border-radius: 4px;
+    color: var(--ink-soft);
+  }
+
+  /* Lists */
+  .article-body ul, .article-body ol {
+    padding-left: 1.5em;
+    margin-bottom: 1em;
+  }
+  .article-body li { margin-bottom: 0.3em; }
+
+  /* Blockquotes */
+  .article-body blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 16px;
+    margin: 1em 0;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  /* Code / pre */
+  .article-body code, .article-body kbd, .article-body samp {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.92em;
+    background: var(--accent-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .article-body pre {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    background: var(--accent-bg);
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    overflow-x: auto;
+    margin: 1em 0;
+  }
+
+  /* TOC — keep but quiet */
+  .article-body .toc,
+  .article-body #toc {
+    background: var(--accent-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 1em 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    display: inline-block;
+    max-width: 100%;
+  }
+  .article-body .toctitle {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .article-body .toc ul { list-style: none; padding-left: 0; margin: 0; }
+  .article-body .toc ul ul { padding-left: 1em; }
+  .article-body .toc li { margin-bottom: 2px; }
+  .article-body .toc a { border-bottom: none; color: var(--ink-soft); }
+
+  /* Image placeholders + lazy fade-in */
+  .img-placeholder {
+    display: inline-block;
+    background: var(--accent-bg);
+    border-radius: 4px;
+    position: relative;
+    vertical-align: middle;
+    max-width: 100%;
+    min-width: 24px;
+    min-height: 18px;
+  }
+  .img-placeholder.error {
+    background: transparent;
+    border: 1px dashed var(--border);
+    opacity: 0.6;
+  }
+  .ph-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    /* Center via margin offset rather than transform — the spin animation
+       needs to own the transform property without fighting translate(-50%). */
+    margin-top: -7px;
+    margin-left: -7px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  .ph-error {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -8px;
+    margin-left: -4px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .article-body img.lazy-img {
+    animation: fadeIn 220ms ease;
+    max-width: 100%;
+    height: auto;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Mobile: floats become full-width */
+  @media (max-width: 720px) {
+    .article-body .infobox,
+    .article-body .thumb.tright,
+    .article-body .thumb.tleft,
+    .article-body figure.tright,
+    .article-body figure.tleft {
+      float: none !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      margin: 1em 0 !important;
+    }
+  }
+
+  .article-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    margin-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .article-actions a,
+  .article-actions button {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 120ms, border-color 120ms, color 120ms;
+  }
+  .article-actions a:hover,
+  .article-actions button:hover {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ---------- loading / error ---------- */
+  .spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .state-msg {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .state-msg .spinner { margin-bottom: 12px; }
+  .state-msg.error strong {
+    display: block;
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  /* disambiguation list */
+  .disambig-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .disambig-list button {
+    width: 100%;
+    text-align: left;
+    padding: 14px 18px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    transition: background 80ms;
+  }
+  .disambig-list li:last-child button { border-bottom: none; }
+  .disambig-list button:hover { background: var(--accent-bg); }
+
+  /* ---------- footer ---------- */
+  footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 120ms;
+  }
+  footer a:hover { color: var(--accent); }
+  footer .z { color: var(--accent); }
+
+  /* ---------- view switching ---------- */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 560px) {
+    body { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)) 16px; }
+    main { padding: 28px 0 40px; }
+    .home-intro h1 { font-size: 24px; } /* legacy selector — kept harmless */
+    #homeView.active { padding-bottom: calc(24px + 10vh); }
+    .article-title { font-size: 26px; }
+    .article-extract { font-size: 16px; }
+  }
+</style>
+</head>
+
+<body style="background:#F9F9F9;color:#034D32">
+
+<header>
+  <button class="brand" id="brandHome" aria-label="inf0 — home">inf<span class="z">0</span></button>
+  <div class="header-meta">
+    <span class="version">v06 · 20260424</span>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme">
+      <svg class="theme-icon theme-icon-light" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+        <circle cx="8" cy="8" r="2.8"/>
+        <line x1="8" y1="1.2" x2="8" y2="2.8"/>
+        <line x1="8" y1="13.2" x2="8" y2="14.8"/>
+        <line x1="1.2" y1="8" x2="2.8" y2="8"/>
+        <line x1="13.2" y1="8" x2="14.8" y2="8"/>
+        <line x1="2.9" y1="2.9" x2="4.1" y2="4.1"/>
+        <line x1="11.9" y1="11.9" x2="13.1" y2="13.1"/>
+        <line x1="2.9" y1="13.1" x2="4.1" y2="11.9"/>
+        <line x1="11.9" y1="4.1" x2="13.1" y2="2.9"/>
+      </svg>
+      <svg class="theme-icon theme-icon-dark" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">
+        <path d="M13.2 10.5 A6 6 0 1 1 5.5 2.8 A4.5 4.5 0 0 0 13.2 10.5 Z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ========== HOME VIEW ========== -->
+  <section class="view active" id="homeView">
+    <div class="home-intro">
+      <p class="tagline">Wikipedia with a different feel.</p>
+    </div>
+
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+      </svg>
+      <input
+        type="text"
+        class="search"
+        id="searchInput"
+        placeholder="Search Wikipedia…"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+        aria-label="Search Wikipedia"
+      >
+      <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+      <div class="suggest" id="suggest" role="listbox"></div>
+    </div>
+
+    <div class="home-actions">
+      <button class="random-btn" id="randomBtn">
+        <span class="dice">⚂</span> Random article
+      </button>
+      <span class="kbd-hint"><kbd>/</kbd> focus · <kbd>R</kbd> random</span>
+    </div>
+  </section>
+
+  <!-- ========== ARTICLE VIEW ========== -->
+  <section class="view" id="articleView">
+    <div class="article-toolbar" id="articleToolbar">
+      <button class="back-btn" id="backBtn" aria-label="Back to home" title="Back">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 12 L6 8 L10 4"/>
+        </svg>
+        Back
+      </button>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+        </svg>
+        <input
+          type="text"
+          class="search"
+          id="searchInputArticle"
+          placeholder="Search Wikipedia…"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          aria-label="Search Wikipedia"
+        >
+        <button class="search-clear" id="searchClearArticle" aria-label="Clear search">×</button>
+        <div class="suggest" id="suggestArticle" role="listbox"></div>
+      </div>
+    </div>
+    <div id="articleContent"></div>
+  </section>
+</main>
+
+<footer>
+  an <span class="z">0</span>fam app · <a href="https://0utput.co" target="_blank" rel="noopener">0utput.co</a>
+</footer>
+
+<script>
+/* =============================================================================
+   inf0 — Wikipedia, reskinned
+   =============================================================================
+   v01 (2026-04-24) — initial. Forked t0ck shell for chrome (header, footer,
+     theme system, fonts, focus/selection styling, CSS tokens). Stripped all
+     metronome logic. Added:
+       - OpenSearch-powered autocomplete (200ms debounce)
+       - REST summary endpoint for article view
+       - Random article button + R keyboard shortcut
+       - URL hash routing (#/article/Title) for deep-links + back-button support
+       - Disambiguation page handling (renders as tappable list)
+       - Thumbnail hero image with accent-bg placeholder
+       - "/" to focus search, ESC to clear / back out of article
+       - Theme toggle persists to localStorage (key: inf0-state) — unlike t0ck
+         where it's session-only. Reading apps benefit from sticky dark at night.
+       - Source Serif 4 for article body (Inter is for UI chrome only — wanted
+         real reading type for long-form text, matches the "quiet reader" brief).
+   v02 (2026-04-24) — strip moose copy. Home view was overexplaining: a heading
+     plus a paragraph listing what we're not (no ads, no banners, no pop-ups).
+     The product is the demo. One line — "Wikipedia with a different feel." —
+     does the same job and trusts the visitor to figure out the rest.
+   v03 (2026-04-24) — quiet the tagline, optically center the home view.
+     Tagline was an h1 in 28px Source Serif — too declarative for a line that's
+     meant to whisper. Rebuilt as a small uppercase Inter label, 11px / 0.28em
+     letter-spacing, in --muted. Reads as a category label, not a thesis.
+     Also restructured layout: home view now flex-centers vertically inside
+     main, with extra bottom padding (~8vh) to lift content above true center —
+     true center reads as bottom-heavy because the eye gives more weight to
+     content above the midline. Article view is unchanged; it still anchors to
+     the top so long reads scroll naturally.
+   v04 (2026-04-24) — proper sun/moon icons + bigger lift.
+     Replaced unicode ☾/☀ glyphs (which render with platform-specific weight,
+     baseline, and color quirks — emoji on some systems, glyph on others)
+     with inline Lucide-style sun + moon SVGs at 1.3 stroke. Lifted from
+     c0nvert.app. Pattern: show the icon for the theme you'll switch TO
+     (moon in light mode, sun in dark mode) — handled in CSS via
+     [data-theme] selectors, so JS no longer touches button textContent.
+     Toggle button bumped 28→30px to give the 14px SVG more breathing room.
+     Also bumped home-view optical lift 8vh → 14vh (desktop) / 6vh → 10vh
+     (mobile); previous nudge was correct in principle but too subtle to
+     feel like a deliberate composition choice.
+   v05 (2026-04-24) — full article reading inside inf0. Big one.
+     Switched article fetch from /page/summary (extract only) to a parallel
+     pair: /page/summary (for title + short description) AND /page/html
+     (for the full article body). Both fire at once; we wait for both before
+     painting so render is atomic with no flicker. Hero thumbnail dropped —
+     redundant with the article body's own lead image.
+     Faithful reskin: every Wikipedia element is preserved structurally —
+     infoboxes, hatnotes, references, navboxes, message boxes, tables, TOC,
+     citation superscripts. Only stripped: script/style/link/base nodes (for
+     security + style isolation) and .mw-editsection (the [edit] links don't
+     work outside Wikipedia). Everything else is restyled in margo tokens —
+     infobox becomes accent-bg card floating right, refs become an accent-bg
+     panel, citation ↑[1] superscripts go muted, navboxes get rounded borders.
+     Mobile: all floats collapse to full-width.
+     Image strategy — text-first, lazy fade. On article load, every <img>
+     in the parsed HTML is replaced with a <span class="img-placeholder">
+     that holds the original width/height/aspect-ratio (locks layout, no
+     reflow on image arrival) and stashes src/srcset on data attrs. A
+     spinner sits centered. IntersectionObserver with 300px rootMargin
+     watches placeholders; when one nears the viewport, a real Image()
+     fetches in the background and replaces the placeholder on load with
+     a 220ms fadeIn animation. Result: text appears in <100ms, layout is
+     locked from the first paint, images stream in as the user scrolls.
+     Link interception — hybrid policy. Anchor links (#cite_note-*) smooth
+     scroll within the article and briefly highlight the target. Internal
+     /wiki/ article links route through inf0 itself via navigateTo →
+     hashchange → loadArticle. Non-article namespaces (File:, Special:,
+     Category:, etc.) and external links open in a new tab. Modifier-clicks
+     (cmd/ctrl/shift) bypass interception so power users get expected
+     behavior. Result: you can click through articles within inf0 without
+     ever leaving — the whole point.
+     loadRandom now sets the URL hash and lets the router do the work
+     (rather than rendering inline) — keeps every article load on the same
+     code path so back button + share-link both stay correct.
+   v06 (2026-04-24) — bug fixes + persistent search + deploy assets.
+     1. SPINNER ORBIT BUG: image-placeholder spinner appeared to move in a
+        circle while spinning. Cause was a CSS gotcha — translate(-50%, -50%)
+        was being overwritten by transform: rotate() in the @keyframes (only
+        one transform property exists per element). Centering moved to
+        margin-top/margin-left offsets so the animation can own transform
+        cleanly. Same fix applied to .ph-error.
+     2. PANEL PADDING: references list rendered with content touching the
+        edges. Cause: my .reflist + .references rules were stepping on each
+        other because Wikipedia uses <ol class="references"> directly (the ol
+        IS the panel) AND <div class="reflist"><ol>…</ol></div> (wrapper +
+        inner ol). My CSS treated both as wrappers, so when ol.references was
+        the panel, padding-left: 1.5em on "the inner ol" was actually setting
+        padding on the panel itself, killing the 14px 16px from the rule
+        before it. Now there are explicit selectors for each shape. Infobox
+        cell padding bumped 5/4 → 6/4 with edge cells losing their outside
+        padding so content lines up with the panel edge.
+     3. PERSISTENT SEARCH: in v05 you had to go back to home to search again,
+        which broke the whole "click around and think 'I should look this up'"
+        rhythm of using Wikipedia. Now article view has a sticky toolbar
+        with [back] + a compact search field, both glued to the top of the
+        viewport while you read. Toolbar gains a bottom border once you've
+        scrolled past it (so it's invisible at rest but defines itself once
+        floating over content). Search refactored from one input + global
+        state to a searchBars[] array of { input, clear, suggest, results,
+        active } controllers — both inputs share runSearch, renderSuggestions,
+        pickSuggestion etc. The "/" shortcut focuses whichever search is
+        currently visible.
+     4. FAVICON + OG: real metadata for deployment. Inline SVG favicon
+        upgraded — green background, accent ellipse, accent dot (matches the
+        c0nvert/0fam visual family). Apple touch icon link added. Open Graph
+        + Twitter cards added with og:image at /og.png. Generated og.svg
+        alongside this file (1200×630, brand wordmark center, tagline below,
+        "an 0fam app" + "inf0.app" along the bottom). Convert to og.png and
+        host at /og.png; convert to apple-touch-icon.png at 180×180 and host
+        at /apple-touch-icon.png.
+   =========================================================================== */
+
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'inf0-state';
+  const WIKI = {
+    opensearch: (q) =>
+      `https://en.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(q)}&limit=8&namespace=0&format=json&origin=*`,
+    summary: (title) =>
+      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`,
+    html: (title) =>
+      `https://en.wikipedia.org/api/rest_v1/page/html/${encodeURIComponent(title)}`,
+    random: () =>
+      `https://en.wikipedia.org/api/rest_v1/page/random/summary`,
+  };
+
+  const el = {
+    brand: document.getElementById('brandHome'),
+    themeToggle: document.getElementById('themeToggle'),
+    randomBtn: document.getElementById('randomBtn'),
+    homeView: document.getElementById('homeView'),
+    articleView: document.getElementById('articleView'),
+    articleContent: document.getElementById('articleContent'),
+    articleToolbar: document.getElementById('articleToolbar'),
+    backBtn: document.getElementById('backBtn'),
+  };
+
+  // Two search bars: home (big, centered) + article (compact, sticky).
+  // Both share runSearch / pickSuggestion via this controller.
+  const searchBars = [
+    {
+      input:  document.getElementById('searchInput'),
+      clear:  document.getElementById('searchClear'),
+      suggest: document.getElementById('suggest'),
+      active: -1,
+      results: [],
+    },
+    {
+      input:  document.getElementById('searchInputArticle'),
+      clear:  document.getElementById('searchClearArticle'),
+      suggest: document.getElementById('suggestArticle'),
+      active: -1,
+      results: [],
+    },
+  ];
+
+  /* ---------- theme ---------- */
+  const THEME_COLORS = {
+    light: { bg: '#F9F9F9', ink: '#034D32' },
+    dark:  { bg: '#0a1612', ink: '#E4F3EE' },
+  };
+  let themeUserOverride = false;
+
+  function applyTheme(mode) {
+    const c = THEME_COLORS[mode] || THEME_COLORS.light;
+    document.documentElement.setAttribute('data-theme', mode);
+    document.documentElement.style.background = c.bg;
+    document.documentElement.style.color = c.ink;
+    document.body.style.background = c.bg;
+    document.body.style.color = c.ink;
+    // Icon swap is handled in CSS via [data-theme] selectors. JS only updates
+    // aria-label so screen readers announce the next action correctly.
+    el.themeToggle.setAttribute(
+      'aria-label',
+      mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+    );
+    // theme-color meta for mobile status bars
+    const meta = document.querySelector('meta[name="theme-color"]:not([media])');
+    if (meta) meta.setAttribute('content', c.bg);
+  }
+
+  function persistTheme(mode) {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      data.theme = mode;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) { /* localStorage denied — no-op */ }
+  }
+
+  function toggleTheme() {
+    themeUserOverride = true;
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    persistTheme(next);
+  }
+
+  function initTheme() {
+    // 1. Stored preference wins
+    let stored = null;
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      stored = data.theme;
+    } catch (e) { /* denied — fall through to OS */ }
+
+    if (stored === 'dark' || stored === 'light') {
+      themeUserOverride = true;
+      applyTheme(stored);
+      return;
+    }
+
+    // 2. Otherwise follow OS
+    const mql = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    applyTheme(mql && mql.matches ? 'dark' : 'light');
+    if (mql && mql.addEventListener) {
+      mql.addEventListener('change', (e) => {
+        if (!themeUserOverride) applyTheme(e.matches ? 'dark' : 'light');
+      });
+    }
+  }
+
+  /* ---------- view switching ---------- */
+  function showHome() {
+    el.homeView.classList.add('active');
+    el.articleView.classList.remove('active');
+    // Restore focus to home search for keyboard flow
+    setTimeout(() => searchBars[0].input && searchBars[0].input.focus(), 50);
+  }
+  function showArticle() {
+    el.homeView.classList.remove('active');
+    el.articleView.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- routing ---------- */
+  function parseHash() {
+    const h = window.location.hash || '';
+    const m = h.match(/^#\/article\/(.+)$/);
+    if (m) return { route: 'article', title: decodeURIComponent(m[1]) };
+    return { route: 'home' };
+  }
+
+  function navigateTo(title) {
+    // Use wiki-style underscores in URL for cleanliness
+    const slug = title.replace(/ /g, '_');
+    window.location.hash = `#/article/${encodeURIComponent(slug)}`;
+    // hashchange handler will do the fetch
+  }
+
+  function navigateHome() {
+    if (window.location.hash) {
+      // clearing hash triggers hashchange → handleRoute → showHome
+      history.pushState('', document.title, window.location.pathname + window.location.search);
+      handleRoute();
+    } else {
+      showHome();
+    }
+  }
+
+  async function handleRoute() {
+    const { route, title } = parseHash();
+    if (route === 'article' && title) {
+      showArticle();
+      await loadArticle(title.replace(/_/g, ' '));
+    } else {
+      showHome();
+    }
+  }
+
+  /* ---------- search / autocomplete ---------- */
+  let searchCtrl = null;
+  let debounceTimer = null;
+  // Which search bar is currently driving the suggestion dropdown
+  let activeBar = null;
+
+  async function runSearch(bar, q) {
+    if (searchCtrl) searchCtrl.abort();
+    searchCtrl = new AbortController();
+    try {
+      const res = await fetch(WIKI.opensearch(q), { signal: searchCtrl.signal });
+      if (!res.ok) throw new Error('Search failed');
+      const data = await res.json();
+      const titles = data[1] || [];
+      const descs = data[2] || [];
+      bar.results = titles.map((t, i) => ({ title: t, desc: descs[i] || '' }));
+      renderSuggestions(bar);
+    } catch (e) {
+      if (e.name !== 'AbortError') {
+        renderSuggestionsError(bar);
+      }
+    }
+  }
+
+  function renderSuggestions(bar) {
+    if (!bar.results.length) {
+      bar.suggest.innerHTML = '<div class="suggest-empty">No results.</div>';
+      bar.suggest.classList.add('open');
+      return;
+    }
+    bar.suggest.innerHTML = bar.results.map((s, i) => `
+      <button class="suggest-item" data-idx="${i}" role="option">
+        <span class="suggest-title">${escapeHtml(s.title)}</span>
+        ${s.desc ? `<span class="suggest-desc">${escapeHtml(s.desc)}</span>` : ''}
+      </button>
+    `).join('');
+    bar.suggest.classList.add('open');
+    bar.active = -1;
+  }
+
+  function renderSuggestionsError(bar) {
+    bar.suggest.innerHTML = '<div class="suggest-empty">Couldn\u2019t reach Wikipedia. Try again.</div>';
+    bar.suggest.classList.add('open');
+  }
+
+  function closeSuggestions(bar) {
+    if (bar) {
+      bar.suggest.classList.remove('open');
+      bar.active = -1;
+    } else {
+      // Close all if no bar specified
+      searchBars.forEach(b => {
+        b.suggest.classList.remove('open');
+        b.active = -1;
+      });
+    }
+  }
+
+  function handleSearchInput(bar, e) {
+    const q = e.target.value.trim();
+    bar.clear.classList.toggle('visible', q.length > 0);
+    activeBar = bar;
+    if (!q) {
+      closeSuggestions(bar);
+      if (searchCtrl) searchCtrl.abort();
+      return;
+    }
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => runSearch(bar, q), 200);
+  }
+
+  function handleSearchKey(bar, e) {
+    const items = bar.suggest.querySelectorAll('.suggest-item');
+    if (e.key === 'ArrowDown' && items.length) {
+      e.preventDefault();
+      bar.active = Math.min(bar.active + 1, items.length - 1);
+      updateActiveSuggest(bar, items);
+    } else if (e.key === 'ArrowUp' && items.length) {
+      e.preventDefault();
+      bar.active = Math.max(bar.active - 1, -1);
+      updateActiveSuggest(bar, items);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (bar.active >= 0 && bar.results[bar.active]) {
+        pickSuggestion(bar, bar.results[bar.active].title);
+      } else if (bar.input.value.trim()) {
+        pickSuggestion(bar, bar.input.value.trim());
+      }
+    } else if (e.key === 'Escape') {
+      if (bar.suggest.classList.contains('open')) {
+        closeSuggestions(bar);
+      } else if (bar.input.value) {
+        bar.input.value = '';
+        bar.clear.classList.remove('visible');
+      } else {
+        bar.input.blur();
+      }
+    }
+  }
+
+  function updateActiveSuggest(bar, items) {
+    items.forEach((item, i) => {
+      item.classList.toggle('active', i === bar.active);
+    });
+    if (bar.active >= 0 && items[bar.active]) {
+      items[bar.active].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function pickSuggestion(bar, title) {
+    closeSuggestions(bar);
+    bar.input.blur();
+    bar.input.value = '';
+    bar.clear.classList.remove('visible');
+    navigateTo(title);
+  }
+
+  // Wire up both search bars with the same handlers
+  searchBars.forEach(bar => {
+    if (!bar.input) return;
+    bar.input.addEventListener('input',  (e) => handleSearchInput(bar, e));
+    bar.input.addEventListener('keydown', (e) => handleSearchKey(bar, e));
+    bar.input.addEventListener('focus', () => {
+      activeBar = bar;
+      if (bar.results.length && bar.input.value.trim()) {
+        bar.suggest.classList.add('open');
+      }
+    });
+    bar.clear.addEventListener('click', () => {
+      bar.input.value = '';
+      bar.clear.classList.remove('visible');
+      closeSuggestions(bar);
+      bar.input.focus();
+    });
+    bar.suggest.addEventListener('click', (e) => {
+      const btn = e.target.closest('.suggest-item');
+      if (btn) {
+        const idx = parseInt(btn.dataset.idx, 10);
+        const s = bar.results[idx];
+        if (s) pickSuggestion(bar, s.title);
+      }
+    });
+  });
+
+  // Click outside any search-wrap closes all suggestion dropdowns
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-wrap')) {
+      closeSuggestions();
+    }
+  });
+
+  /* ---------- article loading ---------- */
+  let articleCtrl = null;
+  let imgObserver = null;
+
+  async function loadArticle(title) {
+    if (articleCtrl) articleCtrl.abort();
+    articleCtrl = new AbortController();
+    const sig = articleCtrl.signal;
+
+    el.articleContent.innerHTML = `
+      <div class="state-msg">
+        <div class="spinner"></div>
+        <div>Loading article…</div>
+      </div>
+    `;
+
+    try {
+      // Fetch summary (title/desc, ~3KB) and full HTML (article body, can be
+      // hundreds of KB) in parallel. Summary lands first almost always; we
+      // still wait for both so the render is atomic — no flicker between
+      // skeleton and content.
+      const [summaryRes, htmlRes] = await Promise.all([
+        fetch(WIKI.summary(title), { signal: sig }),
+        fetch(WIKI.html(title), { signal: sig })
+      ]);
+
+      if (summaryRes.status === 404 || htmlRes.status === 404) {
+        renderArticleError(`No Wikipedia article found for "${title}".`);
+        return;
+      }
+      if (!summaryRes.ok || !htmlRes.ok) throw new Error('HTTP ' + summaryRes.status + '/' + htmlRes.status);
+
+      const [summary, html] = await Promise.all([
+        summaryRes.json(),
+        htmlRes.text()
+      ]);
+
+      renderFullArticle(summary, html);
+    } catch (e) {
+      if (e.name !== 'AbortError') {
+        renderArticleError('Couldn\u2019t load the article. Check your connection and try again.');
+      }
+    }
+  }
+
+  async function loadRandom() {
+    if (articleCtrl) articleCtrl.abort();
+    articleCtrl = new AbortController();
+    const sig = articleCtrl.signal;
+
+    showArticle();
+    el.articleContent.innerHTML = `
+      <div class="state-msg">
+        <div class="spinner"></div>
+        <div>Finding something interesting…</div>
+      </div>
+    `;
+
+    try {
+      const res = await fetch(WIKI.random(), { signal: sig });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const slug = (data.title || '').replace(/ /g, '_');
+      if (slug) {
+        // Setting the hash triggers hashchange → handleRoute → loadArticle.
+        // That's the canonical path so back-button + share-link both work.
+        window.location.hash = `#/article/${encodeURIComponent(slug)}`;
+      }
+    } catch (e) {
+      if (e.name !== 'AbortError') {
+        renderArticleError('Couldn\u2019t fetch a random article. Try again.');
+      }
+    }
+  }
+
+  function renderFullArticle(summary, html) {
+    const title = summary.displaytitle || summary.title || 'Untitled';
+    const desc = summary.description || '';
+    const fullUrl = (summary.content_urls && summary.content_urls.desktop && summary.content_urls.desktop.page)
+      || `https://en.wikipedia.org/wiki/${encodeURIComponent((summary.title || '').replace(/ /g, '_'))}`;
+
+    // Disambiguation: render the body as normal — the page itself IS the list.
+    el.articleContent.innerHTML = `
+      <article class="article">
+        <h1 class="article-title">${stripTags(title)}</h1>
+        ${desc ? `<div class="article-desc">${escapeHtml(desc)}</div>` : ''}
+        <div class="article-body" id="articleBody"></div>
+        <div class="article-actions">
+          <a href="${escapeAttr(fullUrl)}" target="_blank" rel="noopener">Open on Wikipedia ↗</a>
+          <button id="articleRandomBtn">⚂ Another random</button>
+          <button id="articleShareBtn">Copy link</button>
+        </div>
+      </article>
+    `;
+
+    populateArticleBody(html);
+
+    const randomBtn = document.getElementById('articleRandomBtn');
+    const shareBtn = document.getElementById('articleShareBtn');
+    if (randomBtn) randomBtn.addEventListener('click', loadRandom);
+    if (shareBtn) shareBtn.addEventListener('click', () => {
+      const url = window.location.href;
+      try {
+        navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Copied ✓';
+        setTimeout(() => { shareBtn.textContent = 'Copy link'; }, 1500);
+      } catch (e) {
+        shareBtn.textContent = 'Copy failed';
+      }
+    });
+  }
+
+  function renderArticleError(msg) {
+    el.articleContent.innerHTML = `
+      <div class="state-msg error">
+        <strong>Something went wrong</strong>
+        ${escapeHtml(msg)}
+      </div>
+    `;
+  }
+
+  /* ---------- article body processing ----------
+     Wikipedia's REST html endpoint returns a full HTML document. We:
+       1. Parse it into a detached Document so nothing executes
+       2. Strip script/style/link/edit-section nodes
+       3. Replace every <img> with a <span class="img-placeholder"> that holds
+          the same dimensions and stashes src/srcset on data attrs
+       4. Move the body's children into our container in one DOM operation
+       5. Set up IntersectionObserver to lazy-load the placeholders as the
+          user scrolls toward them (300px rootMargin → no spinner ever during
+          normal scroll, only on rapid jumps)
+     Text-first means article appears instantly. Images stream in as the
+     user scrolls, each crossfading in once its bytes land.                  */
+
+  function populateArticleBody(html) {
+    const body = document.getElementById('articleBody');
+    if (!body) return;
+
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+
+    // Strip the noisiest non-content nodes
+    doc.querySelectorAll('script, style, link, base').forEach(n => n.remove());
+    doc.querySelectorAll('.mw-editsection, .mw-editsection-bracket').forEach(n => n.remove());
+
+    // Replace every img with a placeholder
+    doc.querySelectorAll('img').forEach(img => {
+      const ph = createImagePlaceholder(img);
+      img.replaceWith(ph);
+    });
+
+    // Move children atomically — one reflow rather than per-element
+    const frag = document.createDocumentFragment();
+    while (doc.body.firstChild) frag.appendChild(doc.body.firstChild);
+    body.innerHTML = '';
+    body.appendChild(frag);
+
+    setupLazyImages(body);
+    attachLinkInterception(body);
+
+    // Scroll back to top now that content is in
+    if (el.articleView.scrollTop) el.articleView.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+
+  function createImagePlaceholder(img) {
+    let src = img.getAttribute('src') || '';
+    if (src.startsWith('//')) src = 'https:' + src;
+    let srcset = img.getAttribute('srcset') || '';
+    if (srcset) srcset = srcset.replace(/(^|\s|,)\/\//g, '$1https://');
+
+    const w = parseInt(img.getAttribute('width'), 10) || 0;
+    const h = parseInt(img.getAttribute('height'), 10) || 0;
+    const alt = img.getAttribute('alt') || '';
+
+    const ph = document.createElement('span');
+    ph.className = 'img-placeholder';
+    ph.dataset.src = src;
+    if (srcset) ph.dataset.srcset = srcset;
+    ph.dataset.alt = alt;
+    if (w) ph.style.width = w + 'px';
+    if (h) ph.style.height = h + 'px';
+    if (w && h) ph.style.aspectRatio = `${w} / ${h}`;
+    // Preserve the image's own classes — figure/thumbnail CSS keys off these
+    if (img.className) ph.className += ' ' + img.className;
+
+    const spinner = document.createElement('span');
+    spinner.className = 'ph-spinner';
+    ph.appendChild(spinner);
+
+    return ph;
+  }
+
+  function setupLazyImages(container) {
+    if (imgObserver) imgObserver.disconnect();
+    if (!('IntersectionObserver' in window)) {
+      // Old browser fallback: load everything now
+      container.querySelectorAll('.img-placeholder').forEach(loadPlaceholderImage);
+      return;
+    }
+    imgObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          loadPlaceholderImage(entry.target);
+          imgObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '300px 0px' });
+
+    container.querySelectorAll('.img-placeholder').forEach(ph => {
+      imgObserver.observe(ph);
+    });
+  }
+
+  function loadPlaceholderImage(ph) {
+    if (!ph.dataset.src) {
+      ph.classList.add('error');
+      ph.innerHTML = '<span class="ph-error">×</span>';
+      return;
+    }
+    const img = new Image();
+    img.alt = ph.dataset.alt || '';
+    img.className = 'lazy-img';
+    img.loading = 'lazy';
+
+    img.onload = () => { ph.replaceWith(img); };
+    img.onerror = () => {
+      ph.classList.add('error');
+      ph.innerHTML = '<span class="ph-error">×</span>';
+    };
+
+    if (ph.dataset.srcset) img.srcset = ph.dataset.srcset;
+    img.src = ph.dataset.src;
+  }
+
+  /* ---------- link interception ----------
+     Hybrid policy:
+       - Anchor links (#cite_note-N)        → smooth-scroll within article
+       - Internal /wiki/ article links      → route through inf0
+       - Non-article namespaces (File:,    → open in new tab on wikipedia
+         Special:, Category:, etc.)
+       - Everything else (external links)   → open in new tab                */
+
+  function attachLinkInterception(container) {
+    container.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a || !container.contains(a)) return;
+
+      // Allow modifier-clicks (cmd/ctrl + click) to behave normally
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+      const href = a.getAttribute('href') || '';
+      if (!href) return;
+
+      // In-article anchor: smooth-scroll, briefly highlight target
+      if (href.startsWith('#') && !href.startsWith('#/')) {
+        e.preventDefault();
+        const id = href.slice(1);
+        try {
+          const target = container.querySelector('#' + (window.CSS && CSS.escape ? CSS.escape(id) : id.replace(/[^\w-]/g, '\\$&')));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            target.classList.add('cite-flash');
+            setTimeout(() => target.classList.remove('cite-flash'), 1200);
+          }
+        } catch (_) {}
+        return;
+      }
+
+      // Try to extract a Wikipedia article title from various link shapes
+      let wikiTitle = null;
+      if (href.startsWith('./')) {
+        wikiTitle = decodeURIComponent(href.slice(2).split('#')[0].split('?')[0]);
+      } else if (href.startsWith('/wiki/')) {
+        wikiTitle = decodeURIComponent(href.slice(6).split('#')[0].split('?')[0]);
+      } else if (/^https?:\/\//i.test(href)) {
+        try {
+          const u = new URL(href);
+          if (/^en\.wikipedia\.org$/i.test(u.host) && u.pathname.startsWith('/wiki/')) {
+            wikiTitle = decodeURIComponent(u.pathname.slice(6));
+          }
+        } catch (_) {}
+      }
+
+      // Skip non-article namespaces — those should still open on Wikipedia
+      const NON_ARTICLE = /^(File|Special|Help|Wikipedia|Category|Portal|Talk|Template|User|MediaWiki|Book):/i;
+
+      if (wikiTitle && !NON_ARTICLE.test(wikiTitle)) {
+        e.preventDefault();
+        navigateTo(wikiTitle.replace(/_/g, ' '));
+        return;
+      }
+
+      // External or non-article link — ensure new tab + safe rel
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+    });
+  }
+
+  /* ---------- legacy escape helpers ---------- */
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+  function escapeAttr(s) { return escapeHtml(s); }
+  function stripTags(s) { return String(s).replace(/<[^>]*>/g, ''); }
+
+  /* ---------- events ---------- */
+  el.themeToggle.addEventListener('click', toggleTheme);
+
+  el.brand.addEventListener('click', navigateHome);
+
+  el.randomBtn.addEventListener('click', loadRandom);
+  el.backBtn.addEventListener('click', navigateHome);
+
+  window.addEventListener('hashchange', handleRoute);
+
+  // Sticky toolbar scroll-state — show bottom border once user scrolls past it
+  let toolbarScrollHandler = null;
+  function setupToolbarScrollState() {
+    if (toolbarScrollHandler) window.removeEventListener('scroll', toolbarScrollHandler, { passive: true });
+    toolbarScrollHandler = () => {
+      if (!el.articleView.classList.contains('active')) return;
+      el.articleToolbar.classList.toggle('scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', toolbarScrollHandler, { passive: true });
+  }
+  setupToolbarScrollState();
+
+  // Global shortcuts — "/" focus, "R" random, ESC back out of article
+  document.addEventListener('keydown', (e) => {
+    const inInput = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
+
+    if (e.key === '/' && !inInput) {
+      e.preventDefault();
+      // Focus whichever search is currently visible
+      const target = el.articleView.classList.contains('active')
+        ? searchBars[1].input
+        : searchBars[0].input;
+      if (target) target.focus();
+    } else if ((e.key === 'r' || e.key === 'R') && !inInput && !e.metaKey && !e.ctrlKey) {
+      loadRandom();
+    } else if (e.key === 'Escape' && !inInput) {
+      if (el.articleView.classList.contains('active')) navigateHome();
+    }
+  });
+
+  /* ---------- boot ---------- */
+  initTheme();
+  handleRoute();
+})();
+</script>
+</body>
+</html>
